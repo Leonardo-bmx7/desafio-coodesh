@@ -1,0 +1,15 @@
+services:
+  orderaccumulator-sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: orderaccumulator-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "OrdAcc#2026Dev!"
+      MSSQL_PID: "Developer"
+    ports:
+      - "1434:1433"
+    volumes:
+      - orderaccumulator-sqldata:/var/opt/mssql
+
+volumes:
+  orderaccumulator-sqldata:
